@@ -24,8 +24,11 @@ jobs:
           persist-credentials: false
           repository: ianthomas23/matplotlib
           ref: pyodide-backend
-          fetch-depth: 100
-          fetch-tags: true
+          fetch-depth: 0
+
+      - name: Git tag so that wheel name is predictable so easier to use for testing
+        run: |
+          git tag v3.12.0a0
 
       - name: Setup Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
